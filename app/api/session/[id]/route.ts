@@ -1,18 +1,18 @@
-import { NextResponse } from 'next/server';
+import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prismaClient';
 
-interface Params { params: { id: string } }
+export async function GET(req: NextRequest) {
+  const { pathname } = req.nextUrl;
+  const id = pathname.split("/").pop();
 
-export async function GET(
-  req: NextRequest,
-  { params }: { params: { id: string } } // ✅ type correct pour params
-) {
-  const { id } = params;
+  if (!id) {
+    return NextResponse.json({ error: 'No ID provided' }, { status: 400 });
+  }
 
   try {
     const session = await prisma.session.findUnique({
       where: { sessionId: id },
-      include: { interactions: true }
+      include: { interactions: true },
     });
 
     if (!session) {
