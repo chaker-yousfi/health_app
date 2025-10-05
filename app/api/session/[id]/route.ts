@@ -3,7 +3,10 @@ import { prisma } from '@/lib/prismaClient';
 
 interface Params { params: { id: string } }
 
-export async function GET(req: Request, { params }: Params) {
+export async function GET(
+  req: NextRequest,
+  { params }: { params: { id: string } } // ✅ type correct pour params
+) {
   const { id } = params;
 
   try {
